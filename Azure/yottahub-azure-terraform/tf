@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ $# != 2 ]]; then
+  echo 'Usage: ./tf {shared|dev|prod} {init|validate|plan|apply|output}' >&2
+  exit 2
+fi
+repo=$(cd "$(dirname "$0")" && pwd)
+target=$1
+action=$2
+case "$target" in
+  shared) root=shared ;;
+  dev|prod) root=workload ;;
+  *) echo "Unknown target: $target" >&2; exit 2 ;;
+esac
+case "$action" in init|validate|plan|apply|output) ;; *) echo "Unknown action: $action" >&2; exit 2 ;; esac
+
+export TF_DATA_DIR="$repo/.terraform-data/$target"
+local_dir="$repo/.local"
+plan="$local_dir/$target.tfplan"
+vars="$local_dir/$target.tfvars"
+tf=(terraform "-chdir=$repo/$root")
+case "$action" in
+  init)
+    "${tf[@]}" init -reconfigure -input=false \
+      "-backend-config=$local_dir/$target.backend.hcl" \
+      "-backend-config=key=yottahub/$target/terraform.tfstate"
+    ;;
+  validate|output) "${tf[@]}" "$action" ;;
+  plan)
+    # A failed new plan must not leave an old plan available to apply.
+    rm -f "$plan"
+    args=("-var-file=$vars")
+    if [[ "$target" != shared ]]; then args+=("-var=environment=$target"); fi
+    "${tf[@]}" plan -input=false -lock-timeout=5m "${args[@]}" "-out=$plan"
+    ;;
+  apply)
+    if [[ ! -f "$plan" ]]; then
+      echo "Create and review a saved plan for $target first." >&2
+      exit 1
+    fi
+    "${tf[@]}" apply -input=false -lock-timeout=5m "$plan"
+    rm -f "$plan"
+    ;;
+esac

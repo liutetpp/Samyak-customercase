@@ -1,0 +1,16 @@
+subscription_id = "REPLACE_SUBSCRIPTION_UUID"
+postgres_admin = {
+  object_id  = "REPLACE_DEV_ENTRA_GROUP_UUID"
+  group_name = "REPLACE_DEV_ENTRA_GROUP_NAME"
+}
+job_cron_utc = "0 3 * * *"
+images = null
+# After publishing BOTH images to the shared ACR, replace null with:
+# images = {
+#   portal = "billing/portal@sha256:<64 hex digits>"
+#   job    = "billing/job@sha256:<64 hex digits>"
+# }
+
+# Set the registered API audience together with images at first application release.
+portal_audience = ""
+enable_schedule = false

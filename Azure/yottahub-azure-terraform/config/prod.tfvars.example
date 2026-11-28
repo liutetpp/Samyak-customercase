@@ -1,0 +1,17 @@
+subscription_id = "REPLACE_SUBSCRIPTION_UUID"
+postgres_admin = {
+  object_id  = "REPLACE_PROD_ENTRA_GROUP_UUID"
+  group_name = "REPLACE_PROD_ENTRA_GROUP_NAME"
+}
+job_cron_utc = "0 2 * * *"
+images = null
+model = {
+  version  = "REPLACE_WITH_EASTUS_MODEL_VERSION"
+  sku      = "Standard"
+  capacity = 1 # Example only. Enter the approved Regional Standard quota units.
+}
+# registry_name and global_name_suffix can be set here if names are unavailable.
+
+# Set the registered API audience together with images at first application release.
+portal_audience = ""
+enable_schedule = false

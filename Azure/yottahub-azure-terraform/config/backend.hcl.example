@@ -1,0 +1,5 @@
+# Existing remote state storage. The wrapper sets the state key per target.
+resource_group_name  = "REPLACE_BACKEND_RESOURCE_GROUP"
+storage_account_name = "REPLACE_BACKEND_STORAGE_ACCOUNT"
+container_name       = "tfstate"
+use_azuread_auth     = true

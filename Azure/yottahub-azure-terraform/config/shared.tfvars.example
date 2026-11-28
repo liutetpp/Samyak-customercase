@@ -1,0 +1,3 @@
+subscription_id  = "REPLACE_SUBSCRIPTION_UUID"
+operations_email = "REPLACE_OPERATIONS_MAILBOX"
+registry_name    = "acryottabillingeus01"
