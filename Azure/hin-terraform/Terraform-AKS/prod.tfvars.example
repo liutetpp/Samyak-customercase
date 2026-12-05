@@ -1,0 +1,13 @@
+environment             = "prod"
+aks_resource_group_name = "rg-hin-crosswise-prod"
+
+network = {
+  resource_group_name     = "rg-hin-network-prod"
+  vnet_name               = "vnet-aks-prod"
+  node_subnet_name        = "node-subnet"
+  internal_lb_subnet_name = "internal-lb-subnet"
+}
+
+acr_id                     = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-hin-shared/providers/Microsoft.ContainerRegistry/registries/hincrosswiseacr"
+aks_admin_group_object_ids = ["00000000-0000-0000-0000-000000000000"]
+# kubernetes_version = "填写目标区域支持且已获批准的版本"

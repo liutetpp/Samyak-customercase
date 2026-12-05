@@ -1,0 +1,33 @@
+name_suffix          = "replace01"
+resource_owner       = "Platform"
+apim_publisher_email = "ops@example.com"
+
+# 生产 APIM 私有终结点获批并验证后改为 true。
+apim_private_only = false
+
+# 确认附加费用与环境要求后，按需填写下列参数。
+# enable_bastion = true
+# notification_emails = ["ops@example.com"]
+#
+# functions = {
+#   dev = { runtime_name = "python", runtime_version = "3.11", maximum_instance_count = 40 }
+# }
+#
+# openai_models = {
+#   prod = {
+#     deployment_name = "crosswise-chat"
+#     catalog_name    = "填写 East US 实际目录名称"
+#     catalog_version = "填写已批准的目录版本"
+#     capacity        = 1
+#   }
+# }
+#
+# aks_backup = {
+#   prod = { start_time = "填写 UTC ISO 8601 时间，例如 YYYY-MM-DDT02:30:00Z" }
+# }
+#
+# application_gateway = {
+#   host_name             = "crosswise.example.com"
+#   key_vault_id          = "填写现有证书 Key Vault 资源 ID"
+#   certificate_secret_id = "https://example.vault.azure.net/secrets/crosswise-tls"
+# }
